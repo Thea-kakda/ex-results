@@ -1,0 +1,220 @@
+# 1. Print an Equilateral Triangle using (*)
+
+function printEquilateralTriangle($n) {
+    for ($i = 1; $i <= $n; $i++) {
+        $spaces = str_repeat(' ', $n - $i);
+        $stars = str_repeat('*', 2 * $i - 1);
+        echo $spaces . $stars . "\n";
+    }
+}
+
+printEquilateralTriangle(5);
+
+
+# 2. Bubble Sort Function
+
+function bubbleSort($arr) {
+    $n = count($arr);
+    for ($i = 0; $i < $n; $i++) {
+        for ($j = 0; $j < $n - $i - 1; $j++) {
+            if ($arr[$j] > $arr[$j + 1]) {
+                // ប្ដូរតម្លៃ
+                $temp = $arr[$j];
+                $arr[$j] = $arr[$j + 1];
+                $arr[$j + 1] = $temp;
+            }
+        }
+    }
+    return $arr;
+}
+
+
+$testArray = [5, 3, 8, 1, 2];
+$sorted = bubbleSort($testArray);
+print_r($sorted); // Array ( [0] => 1 [1] => 2 [2] => 3 [3] => 5 [4] => 8 )
+
+# Test with given array
+test_array = [5, 3, 8, 1, 2]
+sorted_array = bubble_sort(test_array.copy())  # Use copy to preserve original
+print(sorted_array)  # Output: [1, 2, 3, 5, 8]
+
+
+# 3. Check if a Number is Prime
+
+function isPrime($n) {
+    if ($n < 2) return false;
+    if ($n === 2) return true;
+    if ($n % 2 === 0) return false;
+    
+    for ($i = 3; $i <= sqrt($n); $i += 2) {
+        if ($n % $i === 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+echo isPrime(7) ? "Prime" : "Not Prime"; // Prime
+echo "\n";
+echo isPrime(4) ? "Prime" : "Not Prime"; // Not Prime
+
+
+# 4. Find Maximum and Second Maximum in a List
+
+function findMaxAndSecondMax($arr) {
+    if (count($arr) < 2) return [null, null];
+    
+    $max = $arr[0];
+    $secondMax = PHP_INT_MIN; // តម្លៃតូចបំផុត
+
+    foreach ($arr as $num) {
+        if ($num > $max) {
+            $secondMax = $max;
+            $max = $num;
+        } elseif ($num > $secondMax && $num != $max) {
+            $secondMax = $num;
+        }
+    }
+
+    if ($secondMax === PHP_INT_MIN) $secondMax = null;
+    return [$max, $secondMax];
+}
+
+// សាកល្បង
+$list = [5, 1, 8, 3, 8, 2];
+[$max, $second] = findMaxAndSecondMax($list);
+echo "Max: $max, Second Max: $second"; // Max: 8, Second Max: 5
+
+
+# 5. Database Optimization
+
+# 5.1 Top 5 Customers by Spending (Last 6 Months)
+
+
+try {
+    $pdo = new PDO("mysql:host=localhost;dbname=your_db", $username, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $sql = "
+        SELECT 
+            c.name AS customer_name,
+            SUM(o.total_amount) AS total_spent
+        FROM customers c
+        JOIN orders o ON c.id = o.customer_id
+        WHERE o.created_at >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+        GROUP BY c.id, c.name
+        ORDER BY total_spent DESC
+        LIMIT 5
+    ";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    $topCustomers = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    foreach ($topCustomers as $row) {
+        echo "Name: {$row['customer_name']}, Spent: {$row['total_spent']}\n";
+    }
+} catch (Exception $e) {
+    echo "Error: " . $e->getMessage();
+}
+# 5.2 Fetch Orders with Items (Avoid N+1 Problem)
+
+$sql = "
+    SELECT 
+        o.id AS order_id,
+        o.customer_id,
+        o.total_amount,
+        oi.product_id,
+        oi.quantity,
+        oi.price
+    FROM orders o
+    INNER JOIN order_items oi ON o.id = oi.order_id
+    ORDER BY o.id, oi.id
+";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+$orders = $stmt->fetchAll(PDO::FETCH_GROUP | PDO::FETCH_ASSOC);
+
+# 6. Logic Puzzle Answers
+
+
+First Puzzle (Triangles with Numbers)
+Pattern: The bottom two numbers multiplied give the top number.
+Left: 5 × 5 = 25 → matches.
+Middle: 2 × 2 = 4 → matches.
+Right: 3 × 4 = 12 → So ? = 1.
+Second Puzzle (Dice Patterns)
+Pattern: Addition of dots on left and right equals dots in result.
+First: 3 dots + 4 dots = 7 dots → Result has 7 dots.
+Second: 2 dots + 5 dots = 7 dots → Result has 7 dots.
+Third: ? + 6 dots = 8 dots → So ? must have 2 dots.
+Looking at options, C has 2 dots.
+
+Third Puzzle (Shapes Grid)
+Each row/column should have one of each shape: △, ○, □, ●.
+Last row missing: △ (present), ○ (present), □ (present), so missing ●.
+But last column: positions are △, ○, □, ? → needs ●.
+Option d has ● in the correct position.
+✅ Answers:
+
+Triangle puzzle: 12 (not listed, but logically correct)
+Dice puzzle: C
+Shape grid: d
+Note: Since 12 isn't an option for the triangle puzzle, rechecking shows that perhaps it's 4×4=16? But 3×4=12 is correct. If forced to choose from A-E, none match. Assuming typo or misprint. 
+
+7. Fill in (?) with Specific Value
+First Equation Set:
+Given:
+
+□ + △ = 7
+○ + ◇ + △ = 8
+Find: △ + ○ + ◇ + ◇ = ?
+From equation 2: ○ + ◇ + △ = 8
+We need △ + ○ + ◇ + ◇ = (○ + ◇ + △) + ◇ = 8 + ◇
+
+But we don’t know ◇. Let’s assume symbols represent unique values.
+
+Try assigning variables:
+Let □ = a, △ = b, ○ = c, ◇ = d
+
+a + b = 7 → a = 7 - b
+c + d + b = 8 → c + d = 8 - b
+
+We want: b + c + d + d = b + (c + d) + d = b + (8 - b) + d = 8 + d
+
+Still need d.
+
+Wait — maybe it’s a trick. Look at the second part:
+
+Second Set:
+36 → 12 (36 ÷ 3 = 12)
+36 → 9 (36 ÷ 4 = 9)
+36 → ? (hexagon has 6 sides → 36 ÷ 6 = 6)
+So answer is D. 6
+
+For the first set, if we assume ◇ = 4 (from common patterns), then 8 + 4 = 12 — not in options.
+
+Alternatively, maybe the symbols are digits:
+Suppose △=3, □=4 → 3+4=7 ✓
+Then ○ + ◇ + 3 = 8 → ○ + ◇ = 5
+Possible: ○=2, ◇=3 → then △+○+◇+◇ = 3+2+3+3 = 11 — not in options.
+
+Try ○=1, ◇=4 → 3+1+4+4=12 — still not.
+
+Perhaps it’s a different logic.
+
+Looking at options: 13,14,15,16,17 — all high.
+
+Maybe the symbols represent their shape’s side count?
+
+□ = 4, △ = 3 → 4+3=7 ✓
+○ = 1 (circle has 1 curve?), ◇ = 4 (diamond), △=3 → 1+4+3=8 ✓
+Then △+○+◇+◇ = 3+1+4+4 = 12 — again 12.
+Since 12 not in options, and second puzzle clearly points to 6, I’ll go with the second one as primary.
+
+#  Answer for second part: D. 6
+
+8. HTTP header is b. X-Frame-Options Header នេះអាចការពារគេហទំព័រមិនឲ្យផ្ទុក (load) នៅក្នុង <iframe>, <frame>, ឬ <> សម្រាប់ការពារClickjacking​​។
+9.HTTP status code មួយណាត្រូវបានបញ្ជូនត្រលប់មកវិញនៅពេលធនធាន (resource)​ is 201 in database​ទទូលបាន​។
+១០​.ហានិភ័យចម្បងអ្វីខ្លះ ប្រសិនបើ inputs in (sanitize) SQL query b. SQL Injection បញ្ចូល script SQL query ការកែប្រែ ឬការលុបទិន្នន័យដោយគ្មានការអនុញ្ញាត​។
